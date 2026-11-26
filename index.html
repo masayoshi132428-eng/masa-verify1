@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>サーバー参加案内</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: #101014;
+      color: #f5f3ff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 440px);
+      padding: 28px;
+      border: 1px solid #39304f;
+      border-radius: 20px;
+      background: #1b1a24;
+      box-shadow: 0 20px 60px #0008;
+    }
+
+    .brand {
+      margin-bottom: 24px;
+      color: #b9a0ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 27px;
+    }
+
+    p {
+      color: #c4bfd4;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .notice {
+      margin: 20px 0;
+      padding: 13px;
+      border: 1px solid #6b552d;
+      border-radius: 10px;
+      background: #302719;
+      color: #f5d99b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #494455;
+      border-radius: 12px;
+      background: #24222f;
+    }
+
+    .check-card input {
+      width: 20px;
+      height: 20px;
+      accent-color: #8b5cf6;
+    }
+
+    .check-card label {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .demo-tag {
+      color: #b9a0ff;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #7953db;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #918aa3;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="brand">MASA COMMUNITY</div>
+
+    <section id="welcome">
+      <h1>サーバーへようこそ</h1>
+      <p>
+        デモ確認のあと、Discordサーバーの招待ページへ移動できます。
+      </p>
+
+      <div class="notice">
+        <strong>デモ用ページです。</strong><br>
+        Discord公式の認証やロボット判定は行いません。
+        パスワードや認証コードは入力しないでください。
+      </div>
+
+      <button id="startButton" type="button">
+        ロボット確認を始める
+      </button>
+    </section>
+
+    <section id="checkSection" class="hidden">
+      <h1>デモ確認</h1>
+      <p>
+        下のチェックを入れると次へ進めます。
+        これは実際のCAPTCHAではありません。
+      </p>
+
+      <div class="check-card">
+        <input id="demoCheck" type="checkbox">
+        <label for="demoCheck">デモ確認を完了しました</label>
+        <span class="demo-tag">DEMO</span>
+      </div>
+
+      <button id="continueButton" type="button" disabled>
+        次へ進む
+      </button>
+    </section>
+
+    <section id="successSection" class="hidden">
+      <h1>デモ確認が完了しました</h1>
+      <p>
+        Discordに戻って楽しもう！<br>
+        下のボタンからサーバーの招待ページを開けます。
+      </p>
+
+      <button id="discordButton" type="button">
+        Discordサーバーへ移動
+      </button>
+    </section>
+
+    <div class="footer">
+      このページはコミュニティ用のデモ案内ページです。<br>
+      Discord公式サービスとは別のページです。
+    </div>
+  </main>
+
+  <script>
+    const inviteURL = "https://discord.gg/4xxWnKCYK4";
+
+    const welcome = document.getElementById("welcome");
+    const checkSection = document.getElementById("checkSection");
+    const successSection = document.getElementById("successSection");
+    const demoCheck = document.getElementById("demoCheck");
+    const continueButton = document.getElementById("continueButton");
+
+    function showSection(section) {
+      welcome.classList.add("hidden");
+      checkSection.classList.add("hidden");
+      successSection.classList.add("hidden");
+      section.classList.remove("hidden");
+    }
+
+    document.getElementById("startButton").addEventListener("click", () => {
+      showSection(checkSection);
+    });
+
+    demoCheck.addEventListener("change", () => {
+      continueButton.disabled = !demoCheck.checked;
+    });
+
+    continueButton.addEventListener("click", () => {
+      if (demoCheck.checked) {
+        showSection(successSection);
+      }
+    });
+
+    document.getElementById("discordButton").addEventListener("click", () => {
+      window.location.href = inviteURL;
+    });
+  </script>
+</body>
+</html>
